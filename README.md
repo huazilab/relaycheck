@@ -2,21 +2,21 @@
 
 [![CI](https://github.com/xiaofeilovecoding/relaycheck/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaofeilovecoding/relaycheck/actions/workflows/ci.yml) · [简体中文](README.zh-CN.md)
 
-**Switch tools. Keep the task and checks in sync.**
+You handed off version A. Version B came back with a passing test report. Which files changed, and which version did those tests check? RelayCheck saves the outgoing snapshot, compares the returned files and ties each check to the version it ran against.
 
-RelayCheck is a small local workspace for handing coding tasks between
-tools — with file versions, checks, and the next step kept together.
+![Task detail for a candidate snapshot](docs/img/desktop-light-en.png)
 
-- **Know where to continue.** The handoff card states the goal, constraints,
-  open items and the next action — written for the next tool or for you.
-- **Review what came back.** When candidate B returns, the change list is
-  computed against the exact snapshot you handed off — never "latest HEAD".
-- **Accept the version you actually checked.** A passing result is bound to
-  one snapshot. Change the files and the old pass no longer counts.
+## Try one handoff
 
-![Task detail, light theme, English](docs/img/desktop-light-en.png)
+On Windows x64 with Git and Python available, download the Windows ZIP and its checksum from the [v0.1.0 release](https://github.com/xiaofeilovecoding/relaycheck/releases/tag/v0.1.0). Extract it and run this from the folder containing the executable.
 
-![Handoff preview, light theme, English](docs/img/handoff-light-en-preview.png)
+```powershell
+.\relaycheck.exe serve
+```
+
+Open the one-time local URL printed by the launcher and choose **Try the sample**. Follow A and B through a separate demo repository. Inspect the changed files and the check result for B before accepting it. The demo runs locally.
+
+![Handoff preview for the captured version](docs/img/handoff-light-en-preview.png)
 
 ## What it is (and is not)
 
@@ -84,12 +84,6 @@ relaycheck verify  --task <task-id> [--json]
 
 Exit codes: `0` ok · `1` checks failed · `2` bad arguments · `3` blocked or
 conflict · `4` internal error · `5` stop state unknown.
-
-## Try the sample
-
-First run shows **Try the sample** — it creates a real small repository
-under the data directory, runs one real local check, and walks the whole
-A→B loop. It is labelled *Demo* everywhere and never touches the network.
 
 ## Handoff package format
 

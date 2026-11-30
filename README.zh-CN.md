@@ -2,19 +2,21 @@
 
 [![CI](https://github.com/xiaofeilovecoding/relaycheck/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaofeilovecoding/relaycheck/actions/workflows/ci.yml) · [English](README.md)
 
-**换工具，接着做；改动与验证对得上。**
+交给下一位的是版本 A，拿回来的是版本 B。上次通过的检查还能算数吗？RelayCheck 保存交出时的文件快照，列出返回后的逐文件变化，把检查结果绑定到实际检查过的版本。
 
-RelayCheck 是一个本机小工作区：把编码任务在工具之间交接——文件版本、检查
-和下一步始终放在一起。
+![候选版本的任务详情](docs/img/desktop-dark-zh.png)
 
-- **知道从哪儿继续。** 接手卡写清目标、约束、未决项和下一步，给下一个工具
-  或给你自己。
-- **看清回交改了什么。** 候选 B 回来时，变化清单永远对照你交出去的那份快照
-  A 计算——不是“最新 HEAD”。
-- **接受你真正检查过的版本。** 通过记录绑定在某个快照上；文件一变，旧通过
-  不再算数。
+## 先走一次交接
 
-![任务详情，深色，中文](docs/img/desktop-dark-zh.png)
+在 Windows x64 上准备好 Git 和 Python，从 [v0.1.0 发布页](https://github.com/xiaofeilovecoding/relaycheck/releases/tag/v0.1.0) 下载 Windows ZIP 和校验文件。在解压后的可执行文件目录运行
+
+```powershell
+.\relaycheck.exe serve
+```
+
+打开终端打印的一次性本机链接，点 **试用样例**。在独立的示例仓库里，跟随交出的 A 和返回的 B，查看发生变化的文件，以及 B 自己的检查结果。演示全程在本机进行。
+
+![预览接手卡与版本信息](docs/img/handoff-light-zh-preview.png)
 
 ## 它是什么（以及不是什么）
 
@@ -74,11 +76,6 @@ relaycheck verify  --task <任务ID> [--json]
 
 退出码：`0` 成功 · `1` 检查失败 · `2` 参数错误 · `3` 阻塞/冲突 ·
 `4` 内部错误 · `5` 停止状态未知。
-
-## 试用样例
-
-首次启动会看到**试用样例**：在本机数据目录创建一个真实的小仓库，跑一次
-真实的本机检查，完整走一遍 A→B 流程。全程标“模拟接力 / Demo”，不联网。
 
 ## 接手包格式
 
